@@ -1,0 +1,776 @@
+/* ============================================================
+   书店 Web 版 — 全局样式
+   移动优先设计，桌面端居中展示（最大宽度 480px）
+   ============================================================ */
+
+/* --- CSS 变量 --- */
+:root {
+  --primary: #d81e06;
+  --text: #333;
+  --text-secondary: #999;
+  --bg: #f5f5f5;
+  --white: #fff;
+  --border: #eee;
+}
+
+/* --- 重置 --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+
+/* --- 应用容器（模拟手机屏幕）--- */
+#app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- 页面容器 --- */
+.page {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 60px;  /* 为底部导航栏留空间 */
+  display: none;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 顶部导航栏 --- */
+.nav-bar {
+  background: var(--white);
+  padding: 0 12px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-bar .back-btn {
+  position: absolute;
+  left: 12px;
+  font-size: 20px;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+}
+
+/* --- 底部 Tab 栏 --- */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 50px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.tab-item.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tab-icon {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+/* ============================================================
+   首页 (Index)
+   ============================================================ */
+
+/* 搜索入口 */
+.search-entry {
+  padding: 12px;
+  background: var(--white);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.search-box .search-icon {
+  font-size: 15px;
+  margin-right: 8px;
+}
+
+.search-box .search-placeholder {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* 轮播图 */
+.banner {
+  margin: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  height: 170px;
+  background: #ddd;
+}
+
+.banner-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.banner-slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  color: #fff;
+  font-size: 14px;
+}
+
+.banner-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.banner-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transition: background 0.3s;
+}
+
+.banner-dot.active {
+  background: #fff;
+}
+
+/* 通用区块 */
+.section {
+  margin: 12px 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-left: 8px;
+}
+
+/* 热门推荐横滚 */
+.hot-scroll {
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 0 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.hot-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hot-item {
+  display: inline-block;
+  width: 90px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.hot-cover {
+  width: 90px;
+  height: 120px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.hot-title {
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 新书列表 */
+.new-list {
+  padding: 0 12px;
+}
+
+/* 图书卡片 (BookCard) */
+.book-card {
+  display: flex;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.book-card .card-cover {
+  width: 80px;
+  height: 100px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.book-card .card-info {
+  flex: 1;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-card .card-title {
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 42px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.book-card .card-author {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.book-card .card-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 8px;
+}
+
+.price {
+  color: var(--primary);
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.price::before {
+  content: '¥';
+  font-size: 11px;
+}
+
+.price-original {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.price-original::before {
+  content: '¥';
+}
+
+/* ============================================================
+   分类页 (Category)
+   ============================================================ */
+
+.category-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 左侧分类 */
+.category-left {
+  width: 90px;
+  background: var(--bg);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.cate-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  position: relative;
+}
+
+.cate-item.active {
+  background: var(--white);
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.cate-item .cate-line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  background: var(--primary);
+  border-radius: 0 2px 2px 0;
+  display: none;
+}
+
+.cate-item.active .cate-line {
+  display: block;
+}
+
+/* 右侧图书列表 */
+.category-right {
+  flex: 1;
+  background: var(--white);
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.book-grid-item {
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.grid-cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.grid-title {
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 加载 & 空状态 */
+.load-more, .empty, .footer-tip {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 16px 0;
+  font-size: 12px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   搜索页 (Search)
+   ============================================================ */
+
+.search-bar {
+  padding: 12px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-bar .back-btn-text {
+  font-size: 14px;
+  color: var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 10px 16px;
+}
+
+.input-wrap .search-icon {
+  font-size: 15px;
+  margin-right: 8px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+}
+
+.clear-btn {
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 4px;
+  user-select: none;
+}
+
+/* 搜索历史 */
+.history {
+  padding: 20px 12px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-title {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.clear-link {
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.history-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--bg);
+  border-radius: 16px;
+  font-size: 12px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.history-tag:hover {
+  background: #e8e8e8;
+}
+
+/* 搜索结果 */
+.results {
+  padding: 0 12px;
+}
+
+/* ============================================================
+   图书详情页 (BookDetail)
+   ============================================================ */
+
+.detail-cover-wrap {
+  width: 100%;
+  height: 320px;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.detail-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-info {
+  margin: 12px;
+  padding: 16px;
+  background: var(--white);
+  border-radius: 10px;
+}
+
+.detail-title {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.detail-author,
+.detail-publisher,
+.detail-isbn {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.detail-desc {
+  margin: 0 12px 12px;
+  padding: 16px;
+  background: var(--white);
+  border-radius: 10px;
+}
+
+.detail-section-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.detail-desc-content {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.detail-images {
+  margin: 0 12px 12px;
+  padding: 16px;
+  background: var(--white);
+  border-radius: 10px;
+}
+
+.images-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.content-img {
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+/* 图片预览遮罩 */
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  z-index: 200;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox .close-lightbox {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.lightbox #lb-prev,
+.lightbox #lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+  right: auto;
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+}
+
+.lightbox .lightbox-counter {
+  position: absolute;
+  bottom: 20px;
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+}
+
+/* ============================================================
+   用户页 (User)
+   ============================================================ */
+
+.user-header {
+  display: flex;
+  align-items: center;
+  padding: 30px 20px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.user-nickname {
+  font-size: 17px;
+  margin-left: 14px;
+}
+
+.user-menu {
+  background: var(--white);
+  margin-top: 12px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.menu-item .arrow {
+  color: var(--text-secondary);
+}
+
+.user-footer {
+  text-align: center;
+  padding: 50px 0;
+}
+
+.user-footer-text {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* ============================================================
+   工具类
+   ============================================================ */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 占位封面（没有图片时显示） */
+.cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #ccc;
+  background: #f0f0f0;
+}
